@@ -82,6 +82,11 @@ tools:
   - { name: LinkFinder,       repo: https://github.com/GerbenJavado/LinkFinder,       method: special, verify: "command -v linkfinder" }
   - { name: unwebpack-sourcemap, repo: https://github.com/rarecoil/unwebpack-sourcemap, method: special, verify: "command -v unwebpack-sourcemap" }
 
+  # ---- system CLIs added via apt (installed in lib/00-system.sh) ------------
+  # gh needs GitHub's own apt repo, so it is set up there, not a default Ubuntu
+  # package. Listed here so doctor.sh verifies it.
+  - { name: gh,               repo: https://github.com/cli/cli,                       method: apt, verify: "gh --version" }
+
 # =============================================================================
 # Wordlists — curated, not the whole kitchen sink. Downloaded to $OPT/wordlists
 # by lib/60-wordlists.sh.
