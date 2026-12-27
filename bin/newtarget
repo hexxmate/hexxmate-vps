@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# newtarget <platform> <program> — scaffold an engagement workspace.
+# Creates ~/targets/<platform>/<program>/{recon,scans,notes,loot} + a scope stub.
+set -euo pipefail
+
+PLATFORMS="hackerone bugcrowd intigriti yeswehack external"
+
+usage() {
+  echo "usage: newtarget <platform> <program>"
+  echo "  platform: ${PLATFORMS}"
+  exit 1
+}
+[ $# -eq 2 ] || usage
+platform="$1"; program="$2"
+case " ${PLATFORMS} " in *" ${platform} "*) ;; *) echo "unknown platform '${platform}'"; usage;; esac
+
+base="${HOME}/targets/${platform}/${program}"
+mkdir -p "${base}"/{recon,scans,notes,loot}
+
+[ -f "${base}/scope.md" ] || cat > "${base}/scope.md" <<EOF
+# ${program} (${platform})
+
+- Program URL:
+- In scope:
+- Out of scope:
+- Signup / test-account URL:
+- Notes:
+EOF
+
+echo "scaffolded ${base}"
+find "${base}" -maxdepth 1 -mindepth 1 | sort | sed 's#^#  #'

@@ -1,0 +1,99 @@
+# =============================================================================
+# hexxmate-vps — tool manifest  (THE SINGLE SOURCE OF TRUTH)
+# -----------------------------------------------------------------------------
+# Every tool installed by this repo is listed here with its EXACT upstream
+# repository. The install scripts read this file and install precisely what is
+# written below — nothing is hand-typed a second time, so an agent can never
+# install a wrong or typosquatted lookalike. To add a tool, add one entry here.
+#
+# Fields:
+#   name     canonical binary / command name after install
+#   repo     exact upstream GitHub URL (authoritative — do not substitute)
+#   method   how it is installed. One of:
+#              pdtm     installed & updated via ProjectDiscovery's pdtm
+#              go       `go install <package>`
+#              uv       `uv tool install <package>` (PyPI, isolated venv)
+#              uv-git   `uv tool install git+<repo>` (isolated venv from git)
+#              special  cloned / release-binary; handled in lib/50-misc-tools.sh
+#              wordlist cloned / downloaded by lib/60-wordlists.sh
+#   package  the argument passed to the installer (for go / uv / uv-git)
+#   verify   command `doctor.sh` runs to confirm the tool works
+#   note     optional human note
+# =============================================================================
+
+tools:
+  # ---- ProjectDiscovery suite (managed by pdtm) -----------------------------
+  - { name: subfinder,        repo: https://github.com/projectdiscovery/subfinder,          method: pdtm, verify: "subfinder -version" }
+  - { name: dnsx,             repo: https://github.com/projectdiscovery/dnsx,               method: pdtm, verify: "dnsx -version" }
+  - { name: naabu,            repo: https://github.com/projectdiscovery/naabu,              method: pdtm, verify: "naabu -version" }
+  - { name: httpx,            repo: https://github.com/projectdiscovery/httpx,              method: pdtm, verify: "httpx -version" }
+  - { name: katana,           repo: https://github.com/projectdiscovery/katana,             method: pdtm, verify: "katana -version" }
+  - { name: nuclei,           repo: https://github.com/projectdiscovery/nuclei,             method: pdtm, verify: "nuclei -version" }
+  - { name: tlsx,             repo: https://github.com/projectdiscovery/tlsx,               method: pdtm, verify: "tlsx -version" }
+  - { name: asnmap,           repo: https://github.com/projectdiscovery/asnmap,             method: pdtm, verify: "asnmap -version" }
+  - { name: uncover,          repo: https://github.com/projectdiscovery/uncover,            method: pdtm, verify: "uncover -version" }
+  - { name: alterx,           repo: https://github.com/projectdiscovery/alterx,             method: pdtm, verify: "alterx -version" }
+  - { name: shuffledns,       repo: https://github.com/projectdiscovery/shuffledns,         method: pdtm, verify: "shuffledns -version" }
+  - { name: cdncheck,         repo: https://github.com/projectdiscovery/cdncheck,           method: pdtm, verify: "cdncheck -version" }
+  - { name: mapcidr,          repo: https://github.com/projectdiscovery/mapcidr,            method: pdtm, verify: "mapcidr -version" }
+  - { name: notify,           repo: https://github.com/projectdiscovery/notify,             method: pdtm, verify: "notify -version" }
+  - { name: urlfinder,        repo: https://github.com/projectdiscovery/urlfinder,          method: pdtm, verify: "urlfinder -version" }
+  - { name: interactsh-client, repo: https://github.com/projectdiscovery/interactsh,        method: pdtm, verify: "interactsh-client -version" }
+
+  # ---- Go tools -------------------------------------------------------------
+  - { name: assetfinder,      repo: https://github.com/tomnomnom/assetfinder,  method: go, package: "github.com/tomnomnom/assetfinder@latest",            verify: "command -v assetfinder" }
+  - { name: waybackurls,      repo: https://github.com/tomnomnom/waybackurls,  method: go, package: "github.com/tomnomnom/waybackurls@latest",            verify: "command -v waybackurls" }
+  - { name: gf,               repo: https://github.com/tomnomnom/gf,           method: go, package: "github.com/tomnomnom/gf@latest",                     verify: "command -v gf" }
+  - { name: qsreplace,        repo: https://github.com/tomnomnom/qsreplace,    method: go, package: "github.com/tomnomnom/qsreplace@latest",              verify: "command -v qsreplace" }
+  - { name: anew,             repo: https://github.com/tomnomnom/anew,         method: go, package: "github.com/tomnomnom/anew@latest",                   verify: "command -v anew" }
+  - { name: unfurl,           repo: https://github.com/tomnomnom/unfurl,       method: go, package: "github.com/tomnomnom/unfurl@latest",                 verify: "command -v unfurl" }
+  - { name: gau,              repo: https://github.com/lc/gau,                 method: go, package: "github.com/lc/gau/v2/cmd/gau@latest",                 verify: "gau --version" }
+  - { name: subjs,            repo: https://github.com/lc/subjs,               method: go, package: "github.com/lc/subjs@latest",                         verify: "command -v subjs" }
+  - { name: getJS,            repo: https://github.com/003random/getJS,        method: go, package: "github.com/003random/getJS/v2@latest",               verify: "command -v getJS" }
+  - { name: hakrawler,        repo: https://github.com/hakluke/hakrawler,      method: go, package: "github.com/hakluke/hakrawler@latest",                verify: "command -v hakrawler" }
+  - { name: gospider,         repo: https://github.com/jaeles-project/gospider, method: go, package: "github.com/jaeles-project/gospider@latest",         verify: "gospider --version" }
+  - { name: ffuf,             repo: https://github.com/ffuf/ffuf,              method: go, package: "github.com/ffuf/ffuf/v2@latest",                     verify: "ffuf -V" }
+  - { name: dalfox,           repo: https://github.com/hahwul/dalfox,          method: go, package: "github.com/hahwul/dalfox/v2@latest",                 verify: "dalfox version" }
+  - { name: kxss,             repo: https://github.com/Emoe/kxss,              method: go, package: "github.com/Emoe/kxss@latest",                        verify: "command -v kxss" }
+  - { name: Gxss,             repo: https://github.com/KathanP19/Gxss,         method: go, package: "github.com/KathanP19/Gxss@latest",                   verify: "command -v Gxss" }
+  - { name: puredns,          repo: https://github.com/d3mondev/puredns,       method: go, package: "github.com/d3mondev/puredns/v2@latest",              verify: "puredns --help" }
+  - { name: jsluice,          repo: https://github.com/BishopFox/jsluice,      method: go, package: "github.com/BishopFox/jsluice/cmd/jsluice@latest",     verify: "command -v jsluice" }
+  - { name: subzy,            repo: https://github.com/PentestPad/subzy,       method: go, package: "github.com/PentestPad/subzy@latest",                 verify: "subzy --help" }
+  - { name: gowitness,        repo: https://github.com/sensepost/gowitness,    method: go, package: "github.com/sensepost/gowitness@latest",              verify: "gowitness version" }
+  - { name: amass,            repo: https://github.com/owasp-amass/amass,      method: go, package: "github.com/owasp-amass/amass/v4/...@master",         verify: "amass -version", note: "installs enum binary" }
+
+  # ---- Python tools (uv — each in its own isolated venv) --------------------
+  - { name: uro,              repo: https://github.com/s0md3v/uro,             method: uv, package: "uro",        verify: "command -v uro" }
+  - { name: arjun,            repo: https://github.com/s0md3v/Arjun,           method: uv, package: "arjun",      verify: "arjun -h" }
+  - { name: wafw00f,          repo: https://github.com/EnableSecurity/wafw00f, method: uv, package: "wafw00f",    verify: "wafw00f -h" }
+  - { name: dirsearch,        repo: https://github.com/maurosoria/dirsearch,   method: uv, package: "dirsearch",  verify: "command -v dirsearch" }
+  - { name: xnLinkFinder,     repo: https://github.com/xnl-h4ck3r/xnLinkFinder, method: uv, package: "xnLinkFinder", verify: "command -v xnLinkFinder" }
+  - { name: paramspider,      repo: https://github.com/devanshbatham/ParamSpider, method: uv-git, package: "git+https://github.com/devanshbatham/ParamSpider.git", verify: "command -v paramspider" }
+  - { name: interlace,        repo: https://github.com/codingo/Interlace,         method: uv-git, package: "git+https://github.com/codingo/Interlace.git",          verify: "command -v interlace" }
+
+  # ---- Special (release binary / git clone + wrapper) -----------------------
+  # Installed by lib/50-misc-tools.sh — listed here so the repo is documented
+  # and doctor.sh verifies them from the same manifest.
+  - { name: feroxbuster,      repo: https://github.com/epi052/feroxbuster,            method: special, verify: "feroxbuster --version" }
+  - { name: x8,               repo: https://github.com/Sh1Yo/x8,                      method: special, verify: "x8 --help" }
+  - { name: trufflehog,       repo: https://github.com/trufflesecurity/trufflehog,    method: special, verify: "trufflehog --version" }
+  - { name: gitleaks,         repo: https://github.com/gitleaks/gitleaks,             method: special, verify: "gitleaks version" }
+  - { name: massdns,          repo: https://github.com/blechschmidt/massdns,          method: special, verify: "massdns --help", note: "resolver engine used by puredns/shuffledns" }
+  - { name: LinkFinder,       repo: https://github.com/GerbenJavado/LinkFinder,       method: special, verify: "command -v linkfinder" }
+  - { name: unwebpack-sourcemap, repo: https://github.com/rarecoil/unwebpack-sourcemap, method: special, verify: "command -v unwebpack-sourcemap" }
+
+# =============================================================================
+# Wordlists — curated, not the whole kitchen sink. Downloaded to $OPT/wordlists
+# by lib/60-wordlists.sh.
+# =============================================================================
+wordlists:
+  - { name: SecLists,   repo: https://github.com/danielmiessler/SecLists,  method: wordlist, note: "the standard; shallow clone" }
+  - { name: resolvers,  repo: https://github.com/trickest/resolvers,       method: wordlist, note: "fresh validated DNS resolvers for puredns/shuffledns" }
+  - { name: assetnote,  repo: https://wordlists.assetnote.io,              method: wordlist, note: "curated best-of lists (dns, subdomains, params, content)" }
+
+# =============================================================================
+# gf pattern packs — installed into ~/.gf by lib/30-go-tools.sh
+# =============================================================================
+gf_patterns:
+  - { name: tomnomnom-gf,  repo: https://github.com/tomnomnom/gf,        note: "ships example patterns" }
+  - { name: Gf-Patterns,   repo: https://github.com/1ndianl33t/Gf-Patterns, note: "community vuln-class patterns" }
